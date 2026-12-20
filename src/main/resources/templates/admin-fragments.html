@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<aside class="sidebar" th:fragment="sidebar(active)">
+    <div class="side-logo">D<span>tech</span><small>Admin</small></div>
+    <nav>
+        <a th:href="@{/admin}" th:classappend="${active == 'dashboard'} ? 'active'">📊 Обзор</a>
+        <a th:href="@{/admin/products}" th:classappend="${active == 'products'} ? 'active'">📦 Товары</a>
+        <a th:href="@{/admin/orders}" th:classappend="${active == 'orders'} ? 'active'">🧾 Заказы</a>
+    </nav>
+    <form th:action="@{/logout}" method="post">
+        <button type="submit" class="logout">⎋ Выйти</button>
+    </form>
+</aside>
+</body>
+</html>

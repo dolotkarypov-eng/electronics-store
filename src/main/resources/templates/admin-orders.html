@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Заказы — Dtech Admin</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<footer th:replace="~{fragments :: shopFooter}"></footer>
+<body class="admin">
+<aside th:replace="~{admin-fragments :: sidebar('orders')}"></aside>
+
+<main class="admin-main">
+    <h1 class="title">Заказы</h1>
+
+    <p class="alert ok" th:if="${message}" th:text="${message}"></p>
+    <p class="alert error" th:if="${error}" th:text="${error}"></p>
+    <p class="muted" th:if="${#lists.isEmpty(orders)}">Заказов пока нет.</p>
+
+    <div class="panel tbl" th:unless="${#lists.isEmpty(orders)}">
+        <table>
+            <tr><th>№</th><th>Дата</th><th>Клиент</th><th>Товары</th><th>Сумма</th><th>Оплата</th><th>Статус</th></tr>
+            <tr th:each="o : ${orders}">
+                <td th:text="${o.id}">1</td>
+                <td th:text="${#temporals.format(o.createdAt, 'dd.MM.yyyy HH:mm')}">дата</td>
+                <td>
+                    <b th:text="${o.customer.fullName}">Имя</b><br>
+                    <small class="muted" th:text="${o.customer.phone}">phone</small>
+                </td>
+                <td>
+                    <div th:each="item : ${o.items}" th:text="${item.product.name} + ' × ' + ${item.quantity}">Товар × 1</div>
+                </td>
+                <td th:text="'$' + ${#numbers.formatDecimal(o.total, 1, 'COMMA', 2, 'POINT')}">0</td>
+                <td>
+                    <span class="pill" th:classappend="${o.paymentStatus.name() == 'PAID'} ? 'st-COMPLETED' : 'st-CANCELLED'"
+                          th:text="${o.paymentStatus}">PAID</span>
+                    <br><small class="muted" th:if="${o.cardLast4 != null}" th:text="'•••• ' + ${o.cardLast4}">•••• 4242</small>
+                </td>
+                <td>
+                    <form th:action="@{/admin/orders/{id}/status(id=${o.id})}" method="post" class="inline">
+                        <select name="status">
+                            <option th:each="s : ${statuses}" th:value="${s}" th:text="${s}" th:selected="${s == o.status}">NEW</option>
+                        </select>
+                        <button type="submit" class="btn-small">OK</button>
+                    </form>
+                </td>
+            </tr>
+        </table>
+    </div>
+</main>
+</body>
+</html>

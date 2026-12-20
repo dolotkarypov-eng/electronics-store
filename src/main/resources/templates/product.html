@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${product.brand + ' ' + product.name}">Товар</title>
+    <link rel="stylesheet" th:href="@{/css/shop.css}">
+</head>
+<body>
+<header th:replace="~{fragments :: shopHeader}"></header>
+
+<main>
+    <a class="back" th:href="@{/}">← Назад в каталог</a>
+
+    <div class="product-layout">
+        <div class="viewer-col">
+            <div class="stage" id="stage">
+                <div class="coin" id="coin">
+                    <div class="face front">
+                        <img th:if="${!#strings.isEmpty(product.imageUrl)}" th:src="${product.imageUrl}"
+                             th:alt="${product.name}" draggable="false">
+                        <span class="img-fallback show" th:if="${#strings.isEmpty(product.imageUrl)}">📦</span>
+                    </div>
+                    <div class="face back">
+                        <img th:if="${!#strings.isEmpty(product.imageUrl)}" th:src="${product.imageUrl}"
+                             th:alt="${product.name}" draggable="false">
+                        <span class="img-fallback show" th:if="${#strings.isEmpty(product.imageUrl)}">📦</span>
+                    </div>
+                </div>
+            </div>
+            <p class="hint">Потяните мышкой, чтобы покрутить · <button type="button" id="toggleSpin" class="link-btn">Пауза</button></p>
+        </div>
+
+        <div class="info-col">
+            <p class="crumb" th:text="${product.category}">Категория</p>
+            <h1 th:text="${product.name}">Название</h1>
+            <p class="card-brand" th:text="${product.brand}">Бренд</p>
+            <p class="desc" th:text="${product.description}">Описание</p>
+
+            <div class="price-row">
+                <span class="price big" th:text="'$' + ${#numbers.formatDecimal(product.finalPrice, 1, 'COMMA', 2, 'POINT')}">$0</span>
+                <span class="ok" th:if="${product.inStock}" th:text="'В наличии: ' + ${product.quantity}">В наличии</span>
+                <span class="bad" th:unless="${product.inStock}">Нет в наличии</span>
+            </div>
+
+            <form th:if="${product.inStock}" th:action="@{/cart/add}" method="post" class="buy">
+                <input type="hidden" name="productId" th:value="${product.id}">
+                <input type="number" name="quantity" value="1" min="1" th:max="${product.quantity}">
+                <button type="submit" class="btn">Добавить в корзину</button>
+            </form>
+
+            <h3>Характеристики</h3>
+            <ul class="specs">
+                <li th:each="s, st : ${product.specList}" th:style="|animation-delay: ${st.index * 0.12}s|">
+                    <span class="k" th:text="${s.name}">Параметр</span>
+                    <span class="v" th:text="${s.value}">Значение</span>
+                </li>
+                <li th:style="|animation-delay: ${product.specList.size() * 0.12}s|">
+                    <span class="k">Гарантия</span>
+                    <span class="v" th:text="${product.warrantyMonths} + ' мес.'">12 мес.</span>
+                </li>
+                <li th:style="|animation-delay: ${(product.specList.size() + 1) * 0.12}s|">
+                    <span class="k">Поставщик</span>
+                    <span class="v" th:text="${product.supplier.companyName}">Поставщик</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+</main>
+
+<script th:src="@{/js/viewer.js}"></script>
+<script th:src="@{/js/cart.js}"></script>
+</body>
+</html>

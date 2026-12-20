@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dtech — магазин электроники</title>
+    <link rel="stylesheet" th:href="@{/css/shop.css}">
+</head>
+<body>
+<header th:replace="~{fragments :: shopHeader}"></header>
+
+<main>
+    <!-- главный блок -->
+    <section class="hero">
+        <div class="hero-text">
+            <p class="eyebrow">НОВАЯ КОЛЛЕКЦИЯ</p>
+            <h1>Отличная техника.<br>Лучше каждый день.</h1>
+            <p class="lead">Мы собрали технику, которой приятно пользоваться: понятные цены, гарантия и оплата картой за минуту.</p>
+            <div class="hero-actions">
+                <a class="btn" href="#catalog">Смотреть каталог →</a>
+                <a class="text-link" href="#why">Почему мы</a>
+            </div>
+        </div>
+        <div class="hero-img">
+            <img th:src="@{/images/headphones.png}" alt="" onerror="this.hidden=true">
+        </div>
+    </section>
+
+    <!-- категории и поиск -->
+    <section id="catalog">
+        <div class="section-head">
+            <h2>Найдите свой следующий апгрейд</h2>
+            <input id="search" class="search" type="search" placeholder="Поиск по названию или бренду">
+        </div>
+        <div class="chips">
+            <button class="chip active" data-category="all">✨ Все</button>
+            <button class="chip" th:each="c : ${categories}" th:data-category="${c}"
+                    th:text="${(c == 'Аудио' ? '🎧 ' : c == 'Ноутбуки' ? '💻 ' : c == 'Смартфоны' ? '📱 ' : c == 'Гаджеты' ? '⌚ ' : c == 'Сеть' ? '📡 ' : c == 'Планшеты' ? '📟 ' : '🔹 ') + c}">Категория</button>
+        </div>
+    </section>
+
+    <!-- товары -->
+    <section id="favorites">
+        <div class="section-head">
+            <h2>Популярное каждый день</h2>
+            <span class="muted">Выбор наших покупателей</span>
+        </div>
+        <div class="grid">
+            <article class="card" th:each="p : ${products}"
+                     th:attr="data-category=${p.category},data-name=${p.brand + ' ' + p.name}">
+                <a class="card-link" th:href="@{/product/{id}(id=${p.id})}">
+                    <div class="card-img">
+                        <img th:if="${!#strings.isEmpty(p.imageUrl)}" th:src="${p.imageUrl}" th:alt="${p.name}"
+                             onerror="this.hidden=true;this.nextElementSibling.classList.add('show')">
+                        <span class="img-fallback" th:classappend="${#strings.isEmpty(p.imageUrl)} ? 'show'">📦</span>
+                        <span class="tag out" th:unless="${p.inStock}">Нет в наличии</span>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-brand" th:text="${p.category}">Категория</p>
+                        <h3 th:text="${p.brand + ' ' + p.name}">Название</h3>
+                        <p class="card-desc" th:text="${p.description}">Описание</p>
+                    </div>
+                </a>
+                <div class="card-bottom">
+                    <span class="price" th:text="'$' + ${#numbers.formatDecimal(p.finalPrice, 1, 'COMMA', 2, 'POINT')}">$0</span>
+                    <form th:if="${p.inStock}" th:action="@{/cart/add}" method="post">
+                        <input type="hidden" name="productId" th:value="${p.id}">
+                        <input type="hidden" name="quantity" value="1">
+                        <button type="submit" class="btn-small">В корзину</button>
+                    </form>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- промо -->
+    <section class="promo">
+        <div class="promo-img"><img th:src="@{/images/phone.png}" alt="" onerror="this.hidden=true"></div>
+        <div class="promo-text">
+            <p class="eyebrow">СОЗДАНО ДЛЯ ВАС</p>
+            <h2>Ваш мир. На лучшей частоте.</h2>
+            <p class="lead">Подберите технику под свои задачи: для работы, учёбы, музыки и отдыха.</p>
+            <a class="btn" href="#catalog">Открыть коллекцию →</a>
+        </div>
+    </section>
+
+    <!-- преимущества -->
+    <section id="why" class="features">
+        <div class="feature">
+            <span class="f-icon">🛡️</span>
+            <div><b>Гарантия на всё</b><p>До 24 месяцев гарантии на каждый товар.</p></div>
+        </div>
+        <div class="feature">
+            <span class="f-icon">💬</span>
+            <div><b>Помощь людей</b><p>Отвечаем на вопросы сами, без роботов.</p></div>
+        </div>
+        <div class="feature">
+            <span class="f-icon">✨</span>
+            <div><b>Умные покупки</b><p>Оплата картой онлайн занимает минуту.</p></div>
+        </div>
+    </section>
+    <!-- контакты -->
+    <section id="contacts">
+        <div class="section-head">
+            <h2>Контакты</h2>
+            <span class="muted">Мы на связи каждый день</span>
+        </div>
+        <div class="contact-grid">
+            <a class="contact-card" href="tel:+996700123456">
+                <span class="f-icon">📞</span>
+                <div><b>Телефон</b><p>+996 700 123 456</p></div>
+            </a>
+            <a class="contact-card" href="https://wa.me/996700123456" target="_blank" rel="noopener">
+                <span class="f-icon">💬</span>
+                <div><b>WhatsApp</b><p>Написать в чат</p></div>
+            </a>
+            <a class="contact-card" href="https://t.me/your_username" target="_blank" rel="noopener">
+                <span class="f-icon">✈️</span>
+                <div><b>Telegram</b><p>@your_username</p></div>
+            </a>
+            <a class="contact-card" href="mailto:info@dtech.kg">
+                <span class="f-icon">✉️</span>
+                <div><b>Email</b><p>info@dtech.kg</p></div>
+            </a>
+            <div class="contact-card">
+                <span class="f-icon">📍</span>
+                <div><b>Адрес</b><p>г. Ваш город, ул. Ваша, 1</p></div>
+            </div>
+            <div class="contact-card">
+                <span class="f-icon">🕒</span>
+                <div><b>Часы работы</b><p>Пн–Сб: 9:00–19:00</p></div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments :: shopFooter}"></footer>
+
+<script th:src="@{/js/shop.js}"></script>
+<script th:src="@{/js/cart.js}"></script>
+</body>
+</html>

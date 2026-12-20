@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Товар — Dtech Admin</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<footer th:replace="~{fragments :: shopFooter}"></footer>
+<body class="admin">
+<aside th:replace="~{admin-fragments :: sidebar('products')}"></aside>
+
+<main class="admin-main">
+    <h1 class="title" th:text="${formTitle}">Товар</h1>
+
+    <form th:action="@{/admin/products/save}" method="post" class="panel form grid2">
+        <input type="hidden" name="id" th:value="${product.id}">
+
+        <div><label>Название</label>
+            <input type="text" name="name" th:value="${product.name}" required></div>
+        <div><label>Бренд</label>
+            <input type="text" name="brand" th:value="${product.brand}" required></div>
+
+        <div><label>Цена (без налога)</label>
+            <input type="number" name="price" step="0.01" min="0.01" th:value="${product.price}" required></div>
+        <div><label>Остаток на складе</label>
+            <input type="number" name="quantity" min="0" th:value="${product.quantity}" required></div>
+
+        <div><label>Гарантия (месяцев)</label>
+            <input type="number" name="warrantyMonths" min="0" th:value="${product.warrantyMonths}" required></div>
+        <div><label>Категория</label>
+            <input type="text" name="category" th:value="${product.category}" placeholder="Ноутбуки"></div>
+
+        <div><label>Поставщик</label>
+            <select name="supplierId" required>
+                <option th:each="s : ${suppliers}" th:value="${s.id}" th:text="${s.companyName}"
+                        th:selected="${product.supplier != null and product.supplier.id == s.id}">X</option>
+            </select></div>
+        <div><label>Фото (путь к файлу)</label>
+            <input type="text" name="imageUrl" th:value="${product.imageUrl}" placeholder="/images/laptop.png"></div>
+
+        <div class="full"><label>Описание</label>
+            <textarea name="description" rows="3" th:text="${product.description}"></textarea></div>
+        <div class="full"><label>Характеристики (по одной в строке: «Название: значение»)</label>
+            <textarea name="specsText" rows="6" th:text="${product.specsText}"></textarea></div>
+
+        <div class="full form-actions">
+            <button type="submit" class="btn">Сохранить</button>
+            <a class="btn light" th:href="@{/admin/products}">Отмена</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

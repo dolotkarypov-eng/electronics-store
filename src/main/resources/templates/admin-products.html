@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Товары — Dtech Admin</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<footer th:replace="~{fragments :: shopFooter}"></footer>
+<body class="admin">
+<aside th:replace="~{admin-fragments :: sidebar('products')}"></aside>
+
+<main class="admin-main">
+    <div class="title-row">
+        <h1 class="title">Товары</h1>
+        <a class="btn" th:href="@{/admin/products/new}">+ Добавить товар</a>
+    </div>
+
+    <p class="alert ok" th:if="${message}" th:text="${message}"></p>
+    <p class="alert error" th:if="${error}" th:text="${error}"></p>
+
+    <div class="panel tbl">
+        <table>
+            <tr><th></th><th>Товар</th><th>Категория</th><th>Цена</th><th>Остаток</th><th>Поставщик</th><th></th></tr>
+            <tr th:each="p : ${products}">
+                <td><img class="thumb" th:if="${!#strings.isEmpty(p.imageUrl)}" th:src="${p.imageUrl}" alt=""></td>
+                <td><b th:text="${p.name}">Название</b><br><small class="muted" th:text="${p.brand}">Бренд</small></td>
+                <td th:text="${p.category}">Категория</td>
+                <td th:text="'$' + ${#numbers.formatDecimal(p.price, 1, 'COMMA', 2, 'POINT')}">0</td>
+                <td><span class="pill" th:classappend="${p.quantity <= 5} ? 'st-CANCELLED' : 'st-COMPLETED'" th:text="${p.quantity}">0</span></td>
+                <td th:text="${p.supplier.companyName}">X</td>
+                <td class="actions">
+                    <a class="btn-small light" th:href="@{/admin/products/{id}/edit(id=${p.id})}">Изменить</a>
+                    <form th:action="@{/admin/products/{id}/delete(id=${p.id})}" method="post">
+                        <button type="submit" class="btn-small danger">Удалить</button>
+                    </form>
+                </td>
+            </tr>
+        </table>
+    </div>
+</main>
+</body>
+</html>

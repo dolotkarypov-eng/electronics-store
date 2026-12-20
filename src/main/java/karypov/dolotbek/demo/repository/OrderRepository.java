@@ -1,0 +1,16 @@
+package karypov.dolotbek.demo.repository;
+
+import karypov.dolotbek.demo.model.Order;
+import karypov.dolotbek.demo.model.OrderStatus;
+import karypov.dolotbek.demo.model.PaymentStatus;
+
+import java.util.List;
+import java.util.Optional;
+
+public interface OrderRepository {
+    Order save(Order order);
+    List<Order> findAll();
+    Optional<Order> findById(Long id);
+    void updateStatus(Long id, OrderStatus status);
+    void updatePaymentStatus(Long id, PaymentStatus status);
+}

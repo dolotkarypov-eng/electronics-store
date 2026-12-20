@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Оплата — Dtech</title>
+    <link rel="stylesheet" th:href="@{/css/shop.css}">
+</head>
+<footer th:replace="~{fragments :: shopFooter}"></footer>
+<body>
+<header th:replace="~{fragments :: shopHeader}"></header>
+
+<main>
+    <a class="back" th:href="@{/cart}">← Вернуться в корзину</a>
+    <h2 class="page-title">Оплата заказа</h2>
+
+    <p class="error" th:if="${error}" th:text="${error}"></p>
+
+    <div class="checkout-layout">
+        <form th:action="@{/checkout}" method="post" class="panel">
+            <h3>Контакты</h3>
+            <label>Имя</label>
+            <input type="text" name="fullName" th:value="${fullName}" placeholder="Иван Иванов" required>
+
+            <label>Номер телефона</label>
+            <input type="tel" name="phone" th:value="${phone}" placeholder="+996 700 123 456" required>
+
+            <label>Email <small>(необязательно, для чека)</small></label>
+            <input type="email" name="email" th:value="${email}" placeholder="name@gmail.com">
+
+            <h3>Банковская карта</h3>
+            <div class="card-preview" id="cardPreview">
+                <div class="chip-icon"></div>
+                <div class="pv-number" id="pvNumber">•••• •••• •••• ••••</div>
+                <div class="pv-row">
+                    <span id="pvName">ИМЯ ВЛАДЕЛЬЦА</span>
+                    <span id="pvExp">ММ/ГГ</span>
+                </div>
+            </div>
+
+            <label>Номер карты</label>
+            <input type="text" name="cardNumber" id="cardNumber" inputmode="numeric"
+                   autocomplete="cc-number" placeholder="4242 4242 4242 4242" maxlength="23" required>
+
+            <div class="two-cols">
+                <div>
+                    <label>Срок действия</label>
+                    <input type="text" name="cardExpiry" id="cardExpiry" inputmode="numeric"
+                           autocomplete="cc-exp" placeholder="ММ/ГГ" maxlength="5" required>
+                </div>
+                <div>
+                    <label>CVV</label>
+                    <input type="password" name="cardCvv" id="cardCvv" inputmode="numeric"
+                           autocomplete="cc-csc" placeholder="•••" maxlength="4" required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn pay-btn">
+                Оплатить $<span th:text="${#numbers.formatDecimal(total, 1, 'COMMA', 2, 'POINT')}">0</span>
+            </button>
+            <p class="secure">🔒 Учебная оплата: деньги не списываются, данные карты не сохраняются.<br>
+                Тест: 4242 4242 4242 4242 · отказ банка: 4000 0000 0000 0002</p>
+        </form>
+
+        <aside class="panel summary">
+            <h3>Ваш заказ</h3>
+            <div class="sum-line" th:each="line : ${lines}">
+                <span th:text="${line.product.name + ' × ' + line.quantity}">Товар × 1</span>
+                <b th:text="'$' + ${#numbers.formatDecimal(line.total, 1, 'COMMA', 2, 'POINT')}">$0</b>
+            </div>
+            <div class="sum-line sum-total">
+                <span>Итого</span>
+                <b th:text="'$' + ${#numbers.formatDecimal(total, 1, 'COMMA', 2, 'POINT')}">$0</b>
+            </div>
+        </aside>
+    </div>
+</main>
+
+<script th:src="@{/js/checkout.js}"></script>
+</body>
+</html>

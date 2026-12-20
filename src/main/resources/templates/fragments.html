@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<footer th:replace="~{fragments :: shopFooter}"></footer>
+<body>
+
+<header class="site-header" th:fragment="shopHeader">
+    <div class="brand">
+        <a class="logo" th:href="@{/}">D<span>tech</span></a>
+        <a class="admin-dot" th:href="@{/admin}" aria-label="Вход">A</a>
+    </div>
+    <nav class="main-nav">
+        <a th:href="@{/#catalog}">Каталог</a>
+        <a th:href="@{/#favorites}">Популярное</a>
+        <a th:href="@{/#why}">Почему мы</a>
+        <a th:href="@{/#contacts}">Контакты</a>
+    </nav>
+    <a class="cart-btn" th:href="@{/cart}">🛒 Корзина <span class="badge" th:text="${cartCount}">0</span></a>
+</header>
+
+<footer class="site-footer" th:fragment="shopFooter">
+    <span class="logo">D<span>tech</span></span>
+    <span>📞 +996 700 123 456 · ✉️ info@dtech.kg</span>
+    <span>© 2026 Dtech</span>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Корзина —Dtech</title>
+    <link rel="stylesheet" th:href="@{/css/shop.css}">
+</head>
+<footer th:replace="~{fragments :: shopFooter}"></footer>
+<body>
+<header th:replace="~{fragments :: shopHeader}"></header>
+
+<main>
+    <h2 class="page-title">Корзина</h2>
+
+    <p class="error" th:if="${error}" th:text="${error}"></p>
+
+    <div class="empty" th:if="${#lists.isEmpty(lines)}">
+        <p>Корзина пуста</p>
+        <a class="btn" th:href="@{/}">Перейти в каталог</a>
+    </div>
+
+    <div th:unless="${#lists.isEmpty(lines)}">
+        <table class="table">
+            <tr><th>Товар</th><th>Цена</th><th>Кол-во</th><th>Сумма</th><th></th></tr>
+            <tr th:each="line : ${lines}">
+                <td th:text="${line.product.brand + ' ' + line.product.name}">Товар</td>
+                <td th:text="'$' + ${#numbers.formatDecimal(line.product.finalPrice, 1, 'COMMA', 2, 'POINT')}">0</td>
+                <td th:text="${line.quantity}">1</td>
+                <td th:text="'$' + ${#numbers.formatDecimal(line.total, 1, 'COMMA', 2, 'POINT')}">0</td>
+                <td>
+                    <form th:action="@{/cart/remove}" method="post">
+                        <input type="hidden" name="productId" th:value="${line.product.id}">
+                        <button type="submit" class="btn-small danger">Убрать</button>
+                    </form>
+                </td>
+            </tr>
+        </table>
+        <p class="total">Итого: <b th:text="'$' + ${#numbers.formatDecimal(total, 1, 'COMMA', 2, 'POINT')}">$0</b></p>
+
+        <h3>Оформление заказа</h3>
+        <p class="total"><a class="btn" th:href="@{/checkout}">Перейти к оплате →</a></p>
+        </form>
+    </div>
+</main>
+</body>
+</html>

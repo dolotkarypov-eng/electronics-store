@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Вход — Dtech</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body class="login-page">
+<div class="login-card">
+    <div class="side-logo dark">D<span>tech</span></div>
+    <h1>Вход для администратора</h1>
+    <p class="muted">Доступ только для сотрудников магазина</p>
+
+    <p class="alert error" th:if="${blockedMinutes > 0}">
+        🔒 Слишком много неверных попыток. Вход заблокирован, попробуйте через
+        <b th:text="${blockedMinutes}">5</b> мин.
+    </p>
+    <p class="alert error" th:if="${param.error != null and blockedMinutes == 0}">
+        Неверный логин или пароль. Осталось попыток: <b th:text="${attemptsLeft}">2</b>
+    </p>
+
+    <form th:action="@{/login}" method="post" class="form">
+        <label>Логин</label>
+        <input type="text" name="username" required autofocus th:disabled="${blockedMinutes > 0}">
+        <label>Пароль</label>
+        <input type="password" name="password" required th:disabled="${blockedMinutes > 0}">
+        <button type="submit" class="btn" th:disabled="${blockedMinutes > 0}">Войти</button>
+    </form>
+    <a class="back-link" th:href="@{/}">← В магазин</a>
+</div>
+</body>
+</html>

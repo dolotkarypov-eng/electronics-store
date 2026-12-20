@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Обзор — Dtech Admin</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body class="admin">
+<aside th:replace="~{admin-fragments :: sidebar('dashboard')}"></aside>
+
+<main class="admin-main">
+    <h1 class="title">Обзор</h1>
+
+    <div class="stats">
+        <div class="stat">
+            <span class="stat-label">Выручка</span>
+            <b th:text="'$' + ${#numbers.formatDecimal(stats.revenue, 1, 'COMMA', 2, 'POINT')}">$0</b>
+        </div>
+        <div class="stat">
+            <span class="stat-label">Всего заказов</span>
+            <b th:text="${stats.ordersTotal}">0</b>
+        </div>
+        <div class="stat">
+            <span class="stat-label">Новые заказы</span>
+            <b th:text="${stats.ordersNew}">0</b>
+        </div>
+        <div class="stat">
+            <span class="stat-label">Товаров в каталоге</span>
+            <b th:text="${stats.productsTotal}">0</b>
+        </div>
+    </div>
+
+    <div class="two">
+        <section class="panel">
+            <h3>Последние заказы</h3>
+            <p class="muted" th:if="${#lists.isEmpty(stats.recentOrders)}">Заказов пока нет</p>
+            <div class="tbl" th:unless="${#lists.isEmpty(stats.recentOrders)}">
+                <table>
+                    <tr><th>№</th><th>Клиент</th><th>Сумма</th><th>Статус</th></tr>
+                    <tr th:each="o : ${stats.recentOrders}">
+                        <td th:text="${o.id}">1</td>
+                        <td th:text="${o.customer.fullName}">Имя</td>
+                        <td th:text="'$' + ${#numbers.formatDecimal(o.total, 1, 'COMMA', 2, 'POINT')}">0</td>
+                        <td><span class="pill" th:classappend="'st-' + ${o.status}" th:text="${o.status}">NEW</span></td>
+                    </tr>
+                </table>
+            </div>
+            <a class="more" th:href="@{/admin/orders}">Все заказы →</a>
+        </section>
+
+        <section class="panel">
+            <h3>Заканчивается на складе</h3>
+            <p class="muted" th:if="${#lists.isEmpty(stats.lowStock)}">Всё в достатке ✅</p>
+            <ul class="low-list">
+                <li th:each="p : ${stats.lowStock}">
+                    <a th:href="@{/admin/products/{id}/edit(id=${p.id})}" th:text="${p.brand + ' ' + p.name}">Товар</a>
+                    <span class="pill" th:classappend="${p.quantity == 0} ? 'st-CANCELLED' : 'st-PROCESSING'"
+                          th:text="${p.quantity == 0} ? 'нет' : ${p.quantity} + ' шт.'">3 шт.</span>
+                </li>
+            </ul>
+        </section>
+    </div>
+</main>
+</body>
+</html>
