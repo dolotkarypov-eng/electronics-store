@@ -2,6 +2,8 @@
 
 A Spring Boot web application for an electronics store demonstrating Object-Oriented Programming (OOP) principles, multi-layered architecture (Controller → Service → Repository), relational database integration (H2 via `JdbcTemplate`), and a Thymeleaf-based web interface.
 
+**GitHub Repository:** https://github.com/dolotkarypov-eng/electronics-store
+
 ## Key Features
 
 - **Customer Flow:** Browse the product catalog, view product details and specifications, manage the shopping cart, and complete checkout.
@@ -21,10 +23,10 @@ A Spring Boot web application for an electronics store demonstrating Object-Orie
 ## Prerequisites
 
 - Java 17
-- Maven (or the included Maven Wrapper `mvnw`)
+- Maven (or the included Maven Wrapper `mvnw` / `mvnw.cmd`)
 
 ## How to Run
 
-1. Navigate to the folder containing `pom.xml`:
+1. Clone the repository:
    ```bash
-   cd demo
+   git clone [https://github.com/dolotkarypov-eng/electronics-store.git](https://github.com/dolotkarypov-eng/electronics-store.git)
