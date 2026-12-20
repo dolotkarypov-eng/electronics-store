@@ -1,30 +1,30 @@
 # Electronics Store (Spring Boot Web Application)
 
-Веб-магазин электроники на Spring Boot, демонстрирующий принципы ООП, многослойную архитектуру (Controller → Service → Repository), работу с реляционной базой данных H2 через `JdbcTemplate` и веб-интерфейс на Thymeleaf.
+A Spring Boot web application for an electronics store demonstrating Object-Oriented Programming (OOP) principles, multi-layered architecture (Controller → Service → Repository), relational database integration (H2 via `JdbcTemplate`), and a Thymeleaf-based web interface.
 
-## Основные возможности
+## Key Features
 
-- **Клиентская часть (Customer Flow):** просмотр каталога товаров, карточка товара с характеристиками, работа с корзиной и оформление заказа.
-- **Админ-панель (Admin Panel):** вход в систему, дашборд со статистикой, добавление, редактирование и удаление товаров, управление заказами.
-- **Безопасность:** Spring Security с защитой от перебора паролей (`LoginAttemptService`, `LoginBlockFilter`).
-- **Бизнес-логика и исключения:** проверка остатков на складе и обработка ошибок через собственные исключения (`ProductNotFoundException`, `InsufficientStockException`, `PaymentFailedException`, `ProductInUseException`) и `GlobalExceptionHandler`.
+- **Customer Flow:** Browse the product catalog, view product details and specifications, manage the shopping cart, and complete checkout.
+- **Admin Panel:** Secure login, analytics dashboard, full CRUD management for products, and order status management.
+- **Security:** Spring Security authentication with brute-force login protection (`LoginAttemptService`, `LoginBlockFilter`).
+- **Business Logic & Exception Handling:** Stock validation and custom exceptions (`ProductNotFoundException`, `InsufficientStockException`, `PaymentFailedException`, `ProductInUseException`) handled via `GlobalExceptionHandler`.
 
-## Архитектура проекта
+## Project Architecture
 
-- `model/` — сущности предметной области (`Product`, `Supplier`, `Customer`, `Order`, `OrderItem`, `OrderStatus`, `PaymentStatus`, `Cart`, `CartLine`, `CheckoutData`) и интерфейсы `Taxable`, `Discountable`.
-- `repository/` — интерфейсы репозиториев (`ProductRepository`, `SupplierRepository`, `CustomerRepository`, `OrderRepository`) и их JDBC-реализации.
-- `service/` — бизнес-логика (`ProductService`, `OrderService`, `SupplierService`, `PaymentService`, `StatsService`).
-- `controller/` — веб-контроллеры и REST API (`ShopController`, `AdminController`, `ProductController`, `OrderController`, `LoginController`).
-- `config/` — конфигурация безопасности, перехватчики и инициализация базы данных.
-- `exception/` — пользовательские исключения.
+- `model/` — Domain entities (`Product`, `Supplier`, `Customer`, `Order`, `OrderItem`, `OrderStatus`, `PaymentStatus`, `Cart`, `CartLine`, `CheckoutData`) and interfaces (`Taxable`, `Discountable`).
+- `repository/` — Repository interfaces (`ProductRepository`, `SupplierRepository`, `CustomerRepository`, `OrderRepository`) and their `JdbcTemplate` implementations.
+- `service/` — Business logic layer (`ProductService`, `OrderService`, `SupplierService`, `PaymentService`, `StatsService`).
+- `controller/` — Web controllers and REST API (`ShopController`, `AdminController`, `ProductController`, `OrderController`, `LoginController`).
+- `config/` — Security configuration, interceptors, and database initializer.
+- `exception/` — Custom application exceptions.
 
-## Требования
+## Prerequisites
 
 - Java 17
-- Maven (или встроенный Maven Wrapper `mvnw`)
+- Maven (or the included Maven Wrapper `mvnw`)
 
-## Запуск проекта
+## How to Run
 
-1. Перейдите в папку с `pom.xml`:
+1. Navigate to the folder containing `pom.xml`:
    ```bash
    cd demo
